@@ -1,35 +1,42 @@
 @import "tailwindcss";
 
 /*
-  "Signal over noise"
-  bg/panel/raised  deep violet-black surfaces
-  violet, magenta, amber  the magma colour ramp used by spectrograms; it powers glows and highlights
-  gold, silver, bronze    competition ranks only
+  "Metro night": a near-black ground, white ink, deep lapis blue used in flat fields, amber
+  departure-board LEDs and transit-signage type (Barlow). Flat, no gradients.
+  bg/panel/raised   near-black surfaces
+  accent            deep lapis, solid fills only (buttons, toggles, the About dial, chart area)
+  accent-hover      the same lapis one step lighter, for hovered fills
+  accent-strong     lighter lapis for large blue text (the surname, big figures), the chart line and thin bars
+  accent-soft       pale lapis for small text, icons, dots, links, focus rings and the radar beam
+  gold, silver, bronze    competition ranks only (gold doubles as the departure-board amber)
+  live, warn        status dots
 */
 @theme {
-  --color-bg: #07060c;
-  --color-panel: #0e0c17;
-  --color-raised: #161325;
-  --color-line: rgb(255 255 255 / 0.08);
-  --color-line-strong: rgb(255 255 255 / 0.16);
-  --color-ink: #f3f0fa;
-  --color-muted: #a6a1bd;
-  --color-dim: #8a85a3;
-  --color-violet: #8b5cf6;
-  --color-violet-soft: #b79cff;
-  --color-magenta: #e0457b;
-  --color-amber: #ffb547;
-  --color-gold: #ffc94d;
-  --color-silver: #d5dde8;
-  --color-bronze: #e3935c;
-  --color-live: #4ade80;
+  --color-bg: #0e1116;
+  --color-panel: #151922;
+  --color-raised: #1c212c;
+  --color-line: rgb(255 255 255 / 0.09);
+  --color-line-strong: rgb(255 255 255 / 0.18);
+  --color-ink: #f3f4f6;
+  --color-muted: #a3aab6;
+  --color-dim: #8b929e;
+  --color-accent: #1b3a9e;
+  --color-accent-hover: #2447b5;
+  --color-accent-strong: #5577f0;
+  --color-accent-soft: #9ab0ff;
+  --color-accent-ink: #ffffff;
+  --color-gold: #ffb400;
+  --color-silver: #cfd4dd;
+  --color-bronze: #ef7d3a;
+  --color-live: #00c26e;
+  --color-warn: #ffb400;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @theme inline {
-  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-bricolage), var(--font-geist), sans-serif;
+  --font-sans: var(--font-barlow), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-barlow-sc), var(--font-barlow), sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
   --font-led: var(--font-doto), var(--font-jetbrains), monospace;
 }
@@ -42,11 +49,11 @@
     scroll-padding-top: 6rem;
     -webkit-text-size-adjust: 100%;
     /* The parts the browser draws carry the palette too */
-    scrollbar-color: rgb(183 156 255 / 0.32) transparent;
+    scrollbar-color: rgb(123 152 247 / 0.4) transparent;
     scrollbar-width: thin;
   }
   body {
-    caret-color: var(--color-violet-soft);
+    caret-color: var(--color-accent-soft);
   }
   h1,
   h2,
@@ -72,11 +79,11 @@
     overflow-x: clip;
   }
   ::selection {
-    background-color: var(--color-violet);
-    color: white;
+    background-color: var(--color-accent);
+    color: var(--color-accent-ink);
   }
   :focus-visible {
-    outline: 2px solid var(--color-violet-soft);
+    outline: 2px solid var(--color-accent-soft);
     outline-offset: 3px;
     border-radius: 6px;
   }
@@ -101,38 +108,26 @@
   padding-inline: clamp(1.125rem, 4vw, 2.5rem);
 }
 
-/* Optical size follows the type size, so small titles get the open, readable cut and big ones the tight display cut */
+/* Transit-signage display face (Barlow Semi Condensed, a static family: no width or optical axes) */
 @utility font-display {
   font-family: var(--font-display);
-  font-variation-settings: "wdth" 88;
-  font-optical-sizing: auto;
-}
-
-@utility heat-text {
-  background: linear-gradient(92deg, var(--color-violet-soft) 0%, var(--color-magenta) 45%, var(--color-amber) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
 }
 
 @utility glass {
-  background: linear-gradient(180deg, rgb(255 255 255 / 0.06), rgb(255 255 255 / 0.02));
+  background: rgb(255 255 255 / 0.04);
   border: 1px solid var(--color-line);
   backdrop-filter: blur(14px) saturate(140%);
   -webkit-backdrop-filter: blur(14px) saturate(140%);
 }
 
 @layer components {
-  /* Page atmosphere: two slow colour fields and film grain */
+  /* Page ground: flat, plus film grain */
   .atmosphere {
     position: fixed;
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    background:
-      radial-gradient(60rem 40rem at 85% -10%, rgb(139 92 246 / 0.16), transparent 60%),
-      radial-gradient(50rem 36rem at -10% 110%, rgb(224 69 123 / 0.1), transparent 60%),
-      var(--color-bg);
+    background: var(--color-bg);
   }
   .grain {
     position: fixed;
@@ -148,25 +143,22 @@
   /* Type roles: section title, sub-block and project titles, entry titles */
   .section-title {
     font-family: var(--font-display);
-    font-variation-settings: "wdth" 85;
     font-size: clamp(2.5rem, 6vw, 4.75rem);
-    font-weight: 750;
+    font-weight: 800;
     line-height: 0.98;
     letter-spacing: -0.018em;
   }
   .subhead {
     font-family: var(--font-display);
-    font-variation-settings: "wdth" 88;
     font-size: clamp(1.75rem, 3vw, 2.25rem);
-    font-weight: 760;
+    font-weight: 700;
     line-height: 1.05;
     letter-spacing: -0.012em;
   }
   .entry-title {
     font-family: var(--font-display);
-    font-variation-settings: "wdth" 90;
     font-size: 1.5rem;
-    font-weight: 720;
+    font-weight: 700;
     line-height: 1.15;
     letter-spacing: -0.006em;
   }
@@ -208,14 +200,13 @@
   .btn-quiet:hover {
     border-color: rgb(255 255 255 / 0.3);
   }
-  /* The magma ramp as the one call to action; dark type keeps 4.5:1 from the violet end to the amber end */
+  /* The one call to action: a solid lapis fill, white ink on it */
   .btn-signal {
-    background: linear-gradient(100deg, #9d77f8, #e0457b 55%, #ffb547);
-    color: #120b14;
-    box-shadow: 0 12px 40px -12px rgb(224 69 123 / 0.7);
+    background: var(--color-accent);
+    color: var(--color-accent-ink);
   }
   .btn-signal:hover {
-    box-shadow: 0 16px 50px -12px rgb(224 69 123 / 0.85);
+    background: var(--color-accent-hover);
   }
 
   .text-link {
@@ -239,7 +230,7 @@
     padding: 1.1rem 1.15rem;
     border-radius: 1.5rem;
     border: 1px solid var(--color-line);
-    background: rgb(14 12 23 / 0.75);
+    background: rgb(21 25 34 / 0.75);
     transition:
       transform 200ms var(--ease-out-expo),
       border-color 200ms ease;
@@ -256,7 +247,7 @@
     inset: 0 0 -1.5rem;
     z-index: -1;
     pointer-events: none;
-    background: linear-gradient(to bottom, rgb(7 6 12 / 0.9), rgb(7 6 12 / 0.65) 60%, rgb(7 6 12 / 0));
+    background: linear-gradient(to bottom, rgb(14 17 22 / 0.9), rgb(14 17 22 / 0.65) 60%, rgb(14 17 22 / 0));
     -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
     -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
@@ -273,9 +264,7 @@
     display: grid;
     place-items: center;
     border: 1px solid rgb(255 255 255 / 0.1);
-    background:
-      radial-gradient(circle at 50% 30%, rgb(255 255 255 / 0.05), transparent 70%),
-      #0b0a13;
+    background: #0b0d12;
     box-shadow: 0 12px 30px -14px rgb(0 0 0 / 0.9);
     transition:
       transform 250ms var(--ease-out-expo),
@@ -289,7 +278,7 @@
     outline: none;
   }
   .podium-point:focus-visible .podium-module {
-    outline: 2px solid var(--color-violet-soft);
+    outline: 2px solid var(--color-accent-soft);
     outline-offset: 3px;
   }
   .podium-label {
@@ -307,11 +296,11 @@
     color: var(--color-ink);
   }
 
-  /* Certificate thumbnails take the magma palette until hovered, so white scans don't out-shine the page */
+  /* Certificate thumbnails take the accent tone until hovered, so white scans don't out-shine the page */
   .cert-thumb {
     position: relative;
     isolation: isolate;
-    background: #0b0a12;
+    background: #0b0d12;
   }
   .cert-thumb img {
     filter: grayscale(1) brightness(0.62) contrast(1.2);
@@ -322,7 +311,7 @@
     position: absolute;
     inset: 0;
     pointer-events: none;
-    background: linear-gradient(125deg, rgb(139 92 246 / 0.7), rgb(224 69 123 / 0.55) 55%, rgb(255 181 71 / 0.5));
+    background: var(--color-accent);
     mix-blend-mode: color;
     transition: opacity 600ms var(--ease-out-expo);
   }
@@ -335,7 +324,7 @@
     opacity: 0;
   }
 
-  /* SNR slider: the track runs from noise to a clean signal, and the whole row is a touch target */
+  /* SNR slider: the track is flat, and the whole row is a touch target */
   .signal-range {
     -webkit-appearance: none;
     appearance: none;
@@ -346,12 +335,12 @@
   .signal-range::-webkit-slider-runnable-track {
     height: 6px;
     border-radius: 999px;
-    background: linear-gradient(90deg, #2a1550, #8b5cf6 35%, #e0457b 65%, #ffb547);
+    background: #262c38;
   }
   .signal-range::-moz-range-track {
     height: 6px;
     border-radius: 999px;
-    background: linear-gradient(90deg, #2a1550, #8b5cf6 35%, #e0457b 65%, #ffb547);
+    background: #262c38;
   }
   .signal-range::-webkit-slider-thumb {
     -webkit-appearance: none;
@@ -376,10 +365,10 @@
     outline: none;
   }
   .signal-range:focus-visible::-webkit-slider-thumb {
-    box-shadow: 0 0 0 3px var(--color-violet-soft);
+    box-shadow: 0 0 0 3px var(--color-accent-soft);
   }
   .signal-range:focus-visible::-moz-range-thumb {
-    box-shadow: 0 0 0 3px var(--color-violet-soft);
+    box-shadow: 0 0 0 3px var(--color-accent-soft);
   }
 
   /* LED dot-matrix numerals for ranks */
@@ -392,24 +381,24 @@
   }
   .led-gold {
     color: var(--color-gold);
-    text-shadow: 0 0 18px rgb(255 201 77 / 0.55), 0 0 42px rgb(255 201 77 / 0.25);
+    text-shadow: 0 0 14px rgb(255 180 0 / 0.35);
   }
   .led-silver {
     color: var(--color-silver);
-    text-shadow: 0 0 18px rgb(213 221 232 / 0.45), 0 0 42px rgb(213 221 232 / 0.18);
+    text-shadow: 0 0 14px rgb(207 212 221 / 0.35);
   }
   .led-bronze {
     color: var(--color-bronze);
-    text-shadow: 0 0 18px rgb(227 147 92 / 0.5), 0 0 42px rgb(227 147 92 / 0.22);
+    text-shadow: 0 0 14px rgb(239 125 58 / 0.35);
   }
 
   /* Hero photo scan line */
   .scanline {
     position: absolute;
     inset-inline: 0;
-    height: 28%;
+    height: 2px;
     top: -30%;
-    background: linear-gradient(180deg, transparent, rgb(183 156 255 / 0.22) 80%, rgb(255 255 255 / 0.5) 100%);
+    background: rgb(123 152 247 / 0.35);
     mix-blend-mode: screen;
     animation: scan 4.8s var(--ease-out-expo) infinite;
     pointer-events: none;
@@ -437,14 +426,347 @@
     animation: ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
   }
 
-  /* Marquee */
+  /* Instrument screens (components/signal-scopes.tsx): a dark screen with a faint graticule; the scope's
+     own lines are pale lapis, its readouts amber. Strokes keep their width at any screen size. */
+  .scope-screen {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    border-radius: 1rem;
+    border: 1px solid rgb(255 255 255 / 0.1);
+    background: #0b0d12;
+    container-type: inline-size;
+  }
+  .sc {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .sc-grid line {
+    stroke: rgb(255 255 255 / 0.055);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+  }
+  .sc-trace {
+    fill: none;
+    stroke: var(--color-accent-soft);
+    stroke-width: 1.75;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+  }
+  .sc-faint {
+    fill: none;
+    stroke: rgb(255 255 255 / 0.16);
+    stroke-width: 1;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+  .sc-area {
+    fill: var(--color-accent);
+    fill-opacity: 0.45;
+  }
+  .sc-cover {
+    fill: #0b0d12;
+    transform-box: fill-box;
+    transform-origin: right center;
+    transform: scaleX(0);
+  }
+  .sc-threshold {
+    stroke: var(--color-gold);
+    stroke-width: 1.25;
+    stroke-dasharray: 5 5;
+    vector-effect: non-scaling-stroke;
+  }
+  .sc-note {
+    fill: var(--color-gold);
+    font-family: var(--font-mono);
+    font-size: 9px;
+  }
+  .sc-hit {
+    fill: var(--color-gold);
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .sc-ring {
+    fill: none;
+    stroke: var(--color-gold);
+    stroke-width: 1.25;
+    vector-effect: non-scaling-stroke;
+    opacity: 0.55;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .sc-ar {
+    display: grid;
+    place-items: center;
+  }
+  .sc-ar-text {
+    position: relative;
+    padding-inline: 8%;
+    font-family: "Segoe UI", "SF Arabic", "Geeza Pro", "Noto Sans Arabic", Tahoma, sans-serif;
+    font-size: 6.2cqw;
+    font-weight: 500;
+    line-height: 1.65;
+    text-align: center;
+    color: var(--color-ink);
+  }
+  .sc-mark {
+    position: relative;
+    color: var(--color-gold);
+    font-weight: 700;
+  }
+  .sc-dot {
+    fill: rgb(255 255 255 / 0.22);
+  }
+  .sc-wall {
+    fill: rgb(255 255 255 / 0.07);
+    stroke: rgb(255 255 255 / 0.12);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+  }
+  .sc-route {
+    fill: none;
+    stroke: var(--color-accent-soft);
+    stroke-width: 1.4;
+    stroke-linejoin: round;
+  }
+  .sc-person-ring {
+    fill: none;
+    stroke: var(--color-gold);
+    stroke-width: 1.25;
+    vector-effect: non-scaling-stroke;
+  }
+  .sc-person {
+    fill: var(--color-gold);
+  }
+  .sc-drone line,
+  .sc-drone circle {
+    fill: none;
+    stroke: #fff;
+    stroke-width: 1.1;
+    vector-effect: non-scaling-stroke;
+  }
+  .sc-drone .sc-drone-body {
+    fill: #fff;
+    stroke: none;
+  }
+  .sc-masked {
+    fill: rgb(255 255 255 / 0.035);
+  }
+  .sc-cell {
+    fill: var(--color-accent-soft);
+  }
+  /* With motion off only the first head shows */
+  .sc-head + .sc-head {
+    opacity: 0;
+  }
+  .sc-query {
+    fill: var(--color-gold);
+  }
+  .sc-road {
+    fill: #1a1f29;
+  }
+  .sc-lane {
+    fill: none;
+    stroke: rgb(255 255 255 / 0.22);
+    stroke-width: 1;
+    stroke-dasharray: 5 5;
+    vector-effect: non-scaling-stroke;
+  }
+  .sc-light {
+    stroke: #ff4d3d;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+  }
+  .sc-light[data-go] {
+    stroke: var(--color-live);
+  }
+  .sc-car {
+    fill: rgb(243 244 246 / 0.82);
+    transition: transform 0.5s var(--ease-out-expo);
+  }
+  .sc-car[data-gone] {
+    transition: transform 1.1s cubic-bezier(0.55, 0, 0.85, 0.3);
+  }
+  .sc-count {
+    fill: rgb(255 255 255 / 0.6);
+    font-family: var(--font-mono);
+    font-size: 9px;
+  }
+
+  /* About: a tuning dial. --p is the needle (0..1 across the dial), --s how clearly the station comes
+     through (1 on a station, 0 between two). Both are written by components/about.tsx. */
+  .tn-visual {
+    position: absolute;
+    inset: 0;
+  }
+  .tuner[data-ready] .tn-visual {
+    opacity: var(--s);
+    filter: blur(calc((1 - var(--s)) * 10px));
+  }
+  .tn-snow {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+    pointer-events: none;
+    opacity: 0;
+  }
+  .tuner[data-ready] .tn-snow {
+    opacity: calc((1 - var(--s)) * 0.9);
+  }
+  .tn-meter {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+  }
+  .tn-meter i {
+    width: 4px;
+    height: calc(6px + var(--k) * 2.4px);
+    border-radius: 1px;
+    background: var(--color-gold);
+    opacity: clamp(0.2, calc(var(--s) * 6 - var(--k)), 1);
+  }
+  /* Without script the six read as a list; with it they share one place and only the tuned one shows */
+  .tn-item + .tn-item {
+    margin-top: 3rem;
+  }
+  .tuner[data-ready] .tn-text {
+    display: grid;
+  }
+  .tuner[data-ready] .tn-item {
+    grid-area: 1 / 1;
+    align-self: center;
+    margin: 0;
+    opacity: var(--s);
+    filter: blur(calc((1 - var(--s)) * 5px));
+    translate: 0 calc((1 - var(--s)) * 10px);
+  }
+  .tuner[data-ready] .tn-item:not([data-on]) {
+    visibility: hidden;
+  }
+  .tn-dial {
+    position: relative;
+    margin-top: 1.75rem;
+    height: 6.5rem;
+    border-radius: 1rem;
+    background: var(--color-accent);
+    touch-action: pan-y;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+    overflow: hidden;
+  }
+  .tuner[data-dragging] .tn-dial {
+    cursor: grabbing;
+  }
+  .tn-dial:focus-visible {
+    outline: 2px solid var(--color-accent-soft);
+    outline-offset: 3px;
+    border-radius: 1rem;
+  }
+  /* The scale: ticks swell as the needle passes over them */
+  .tn-ticks i {
+    --near: max(0, 1 - max(var(--p) - var(--x), var(--x) - var(--p)) * 12);
+    position: absolute;
+    top: 16px;
+    left: calc(var(--x) * 100%);
+    width: 1px;
+    height: 10px;
+    background: rgb(255 255 255 / 0.38);
+    transform-origin: top;
+    scale: 1 calc(1 + var(--near) * 1.4);
+  }
+  .tn-ticks i[data-major] {
+    height: 17px;
+    background: rgb(255 255 255 / 0.58);
+  }
+  .tn-station {
+    position: absolute;
+    top: 10px;
+    left: calc(var(--x) * 100%);
+    translate: -50% 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    pointer-events: none;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    color: rgb(255 255 255 / 0.66);
+    transition: color 200ms ease;
+  }
+  .tn-station::before {
+    content: "";
+    width: 2px;
+    height: 30px;
+    margin-bottom: 14px;
+    border-radius: 1px;
+    background: #fff;
+  }
+  .tn-station[data-on] {
+    color: #fff;
+  }
+  .tn-name-short {
+    display: none;
+  }
+  .tn-needle {
+    position: absolute;
+    top: 0;
+    left: calc(var(--p) * 100%);
+    width: 2px;
+    height: 50px;
+    translate: -50% 0;
+    background: var(--color-gold);
+    pointer-events: none;
+  }
+  .tn-needle::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    translate: -50% 0;
+    width: 16px;
+    height: 11px;
+    background: var(--color-gold);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+  }
+  @media (max-width: 639px) {
+    .tn-dial {
+      height: 5.5rem;
+    }
+    .tn-station {
+      font-size: 12px;
+    }
+    .tn-station::before {
+      height: 24px;
+      margin-bottom: 10px;
+    }
+    .tn-name-long {
+      display: none;
+    }
+    .tn-name-short {
+      display: inline;
+    }
+    .tn-needle {
+      height: 42px;
+    }
+  }
 
   /* Skills radar scope */
   .scope-sweep {
     position: absolute;
     inset: 0;
     border-radius: 999px;
-    background: conic-gradient(from 0deg, transparent 0deg, transparent 290deg, rgb(139 92 246 / 0.08) 320deg, rgb(183 156 255 / 0.42) 359deg, transparent 360deg);
+    background: conic-gradient(from 0deg, transparent 0deg, transparent 290deg, rgb(123 152 247 / 0.06) 320deg, rgb(123 152 247 / 0.38) 359deg, transparent 360deg);
     animation: spin var(--sweep, 6s) linear infinite;
   }
   .blip {
@@ -485,7 +807,7 @@
     place-items: center;
   }
   .cert-dialog::backdrop {
-    background: rgb(5 4 10 / 0.82);
+    background: rgb(11 13 18 / 0.82);
     backdrop-filter: blur(10px);
   }
   .cert-dialog[open] .cert-frame {
@@ -524,7 +846,7 @@
     width: 44px;
     height: 44px;
     margin: -22px 0 0 -22px;
-    border-color: rgb(183 156 255 / 0.85);
+    border-color: rgb(123 152 247 / 0.85);
   }
 
   /* Hero entrance, held back while the intro plays */
@@ -543,7 +865,7 @@
   }
 
   .flow-line {
-    background: repeating-linear-gradient(180deg, var(--color-violet-soft) 0 4px, transparent 4px 10px);
+    background: repeating-linear-gradient(180deg, var(--color-accent-soft) 0 4px, transparent 4px 10px);
     background-size: 100% 20px;
     animation: flow 0.9s linear infinite;
   }
@@ -589,8 +911,8 @@
   to { transform: rotate(360deg); }
 }
 @keyframes blip {
-  0% { opacity: 1; transform: translate(-50%, -50%) scale(1.18); box-shadow: 0 0 0 1px rgb(183 156 255 / 0.9), 0 0 28px 4px rgb(139 92 246 / 0.65); }
-  18% { box-shadow: 0 0 0 1px rgb(183 156 255 / 0.35), 0 0 12px 0 rgb(139 92 246 / 0.25); transform: translate(-50%, -50%) scale(1); }
+  0% { opacity: 1; transform: translate(-50%, -50%) scale(1.18); box-shadow: 0 0 0 1px rgb(123 152 247 / 0.9); }
+  18% { box-shadow: 0 0 0 1px rgb(123 152 247 / 0.35); transform: translate(-50%, -50%) scale(1); }
   100% { opacity: 0.72; transform: translate(-50%, -50%) scale(1); box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08), 0 0 0 0 transparent; }
 }
 @keyframes hero-failsafe {
@@ -612,25 +934,12 @@
 /* Hero name (LetterReveal): hidden under the intro, then each letter rises into focus */
 .name-ch {
   display: inline-block;
-  /* Room above and below the glyph, so a letter's own gradient also covers ascenders and descenders */
+  /* Room above and below the glyph, so a letter's own box also covers ascenders and descenders */
   padding: 0.12em 0 0.22em;
   margin: -0.12em 0 -0.22em;
 }
-.name-line[data-gradient] {
-  background: linear-gradient(92deg, var(--color-violet-soft) 0%, var(--color-magenta) 45%, var(--color-amber) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-/* Once measured, each letter carries its own slice of the line's gradient, so it can move alone */
-.name-line[data-gradient][data-measured] {
-  background: none;
-}
-.name-line[data-gradient][data-measured] .name-ch {
-  background: linear-gradient(92deg, var(--color-violet-soft) 0%, var(--color-magenta) 45%, var(--color-amber) 100%)
-    calc(var(--x, 0px) * -1) 0 / var(--line-w, 100%) 100% no-repeat;
-  -webkit-background-clip: text;
-  background-clip: text;
+.name-line[data-accent] {
+  color: var(--color-accent-strong);
 }
 html[data-intro-pending] .name-line:not([data-play]) .name-ch {
   opacity: 0;
@@ -691,12 +1000,74 @@ html[data-motion="on"] .podium[data-lit] .climb-area {
   transition: opacity 1s ease 0.7s;
 }
 
+/* Instrument screens: each one moves only while motion is on; otherwise it holds its finished frame */
+html[data-motion="on"] .sc-scroll {
+  animation: sc-scroll 2.6s linear infinite;
+}
+html[data-motion="on"] .sc-cover {
+  animation: sc-uncover 2.2s cubic-bezier(0.45, 0, 0.2, 1) both;
+}
+html[data-motion="on"] .sc-hit {
+  animation: sc-pop 0.5s var(--ease-out-expo) 1.45s backwards;
+}
+html[data-motion="on"] .sc-ring {
+  animation: sc-ring 2s ease-out 1.6s infinite backwards;
+}
+html[data-motion="on"] .sc-mark {
+  animation: sc-mark 7s var(--ease-out-expo) infinite backwards;
+  animation-delay: calc(0.5s + var(--k) * 0.45s);
+}
+html[data-motion="on"] .sc-head {
+  animation: sc-head 9s linear infinite;
+  animation-delay: calc(var(--h) * -6s);
+}
+html[data-motion="on"] .sc-query {
+  animation: sc-query 5s steps(10, jump-none) infinite;
+}
+html[data-motion="on"] .sc-car {
+  animation: sc-car-in 0.45s ease-out backwards;
+}
+@keyframes sc-scroll {
+  to { transform: translateX(-160px); }
+}
+@keyframes sc-uncover {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+@keyframes sc-pop {
+  from { opacity: 0; transform: scale(0.2); }
+}
+@keyframes sc-ring {
+  from { opacity: 0.9; transform: scale(0.4); }
+  to { opacity: 0; transform: scale(1.7); }
+}
+@keyframes sc-mark {
+  0%, 6% { opacity: 0; top: -0.45em; }
+  14%, 84% { opacity: 1; top: 0; }
+  92%, 100% { opacity: 0; top: 0; }
+}
+@keyframes sc-head {
+  0%, 30% { opacity: 1; }
+  36%, 94% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@keyframes sc-query {
+  to { transform: translateY(126px); }
+}
+@keyframes sc-car-in {
+  from { opacity: 0; }
+}
+
 /* Hints that only make sense while things move */
 html[data-motion="off"] .motion-only {
   display: none;
 }
 
 /* Motion switched off (system "reduce motion" or the Motion toggle) */
+html[data-motion="off"] .sc-car,
+html[data-motion="off"] .tn-station {
+  transition: none !important;
+}
 html[data-motion="off"] .name-ch,
 html[data-motion="off"] .podium-digit,
 html[data-motion="off"] .grain,

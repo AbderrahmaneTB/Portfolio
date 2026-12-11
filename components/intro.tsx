@@ -105,19 +105,12 @@ function IntroLoader() {
           </span>
         </div>
         <svg viewBox="0 0 400 80" className="mt-4 h-20 w-full overflow-visible" aria-hidden="true">
-          <defs>
-            <linearGradient id="intro-heat" x1="0" x2="1">
-              <stop offset="0" stopColor="#b79cff" />
-              <stop offset="0.5" stopColor="#e0457b" />
-              <stop offset="1" stopColor="#ffb547" />
-            </linearGradient>
-          </defs>
-          <path ref={pathRef} d="M0 40 L400 40" fill="none" stroke="url(#intro-heat)" strokeWidth="1.6" />
+          <path ref={pathRef} d="M0 40 L400 40" fill="none" stroke="var(--color-accent-strong)" strokeWidth="1.6" />
         </svg>
         <div className="mt-4 h-px w-full overflow-hidden bg-line">
           <span
             ref={barRef}
-            className="block h-full origin-left scale-x-0 bg-[linear-gradient(90deg,#8b5cf6,#e0457b,#ffb547)]"
+            className="block h-full origin-left scale-x-0 bg-accent-strong"
           />
         </div>
         <p className="mt-6 font-display text-xl font-semibold tracking-tight text-ink">

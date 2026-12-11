@@ -43,7 +43,7 @@ export function CopyEmailButton({ className, variant = "glass" }: { className?: 
       {copied ? (
         <Check className="size-4 text-live" aria-hidden="true" />
       ) : (
-        <Copy className="size-4 text-violet-soft" aria-hidden="true" />
+        <Copy className="size-4 text-accent-soft" aria-hidden="true" />
       )}
       <span aria-live="polite">{copied ? "Email copied" : "Copy email"}</span>
     </button>

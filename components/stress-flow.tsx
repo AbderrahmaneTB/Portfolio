@@ -19,7 +19,7 @@ export function StressFlow() {
             )}
             <span
               aria-hidden="true"
-              className="relative grid size-9 place-items-center rounded-full border border-white/15 bg-raised font-mono text-xs text-violet-soft"
+              className="relative grid size-9 place-items-center rounded-full border border-white/15 bg-raised font-mono text-xs text-accent-soft"
             >
               {i + 1}
             </span>

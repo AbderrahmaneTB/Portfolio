@@ -9,12 +9,13 @@ import { competitions, profiles, site } from "@/lib/data"
 const suffix = { 1: "st", 2: "nd", 3: "rd" } as const
 const ledClass = { 1: "led-gold", 2: "led-silver", 3: "led-bronze" } as const
 
-// Where each medal badge floats around the photo. Beside a centred photo (phones to tablets) and on wide
+// Where each of the four medal badges (all 1st and 2nd places) floats around the photo. Beside a centred photo (phones to tablets) and on wide
 // screens they float outside it; in the two-column layout at 1024px they stay inside, clear of the text.
 const badgeSpots = [
-  "top-[7%] left-2 sm:-left-16 lg:left-2 xl:-left-16",
-  "top-[31%] right-2 sm:-right-14 lg:right-2 xl:-right-14",
-  "bottom-[31%] left-2 sm:-left-20 lg:left-2 xl:-left-20",
+  "top-[6%] left-2 sm:-left-16 lg:left-2 xl:-left-16",
+  "top-[27%] right-2 sm:-right-14 lg:right-2 xl:-right-14",
+  "bottom-[36%] left-2 sm:-left-20 lg:left-2 xl:-left-20",
+  "bottom-[14%] right-2 sm:-right-12 lg:right-2 xl:-right-12",
 ]
 
 export function Hero() {
@@ -27,23 +28,23 @@ export function Hero() {
       <SpectrogramField className="absolute inset-0 -z-10 h-full w-full opacity-80 blur-[1px] [mask-image:radial-gradient(ellipse_62%_70%_at_76%_44%,#000_22%,transparent_74%)] max-lg:[mask-image:linear-gradient(to_bottom,transparent_38%,#000_62%,#000_80%,transparent)]" />
       <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-b from-transparent to-bg" />
 
-      {/* On desktop the hero owns the first screen: the content centres in it and the topics band waits below the fold */}
+      {/* On desktop the hero owns the first screen: the content centres in it and the About statement waits below the fold */}
       <div className="wrap grid grid-cols-1 items-center gap-16 lg:my-auto lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-7">
           <p data-hero className="font-mono text-sm text-muted" style={{ "--d": "80ms" } as React.CSSProperties}>
-            <span className="text-violet-soft">›</span> <TypedGreeting />, I’m
+            <span className="text-accent-soft">›</span> <TypedGreeting />, I’m
           </p>
 
           <h1
             id="hero-title"
             aria-label={site.name}
-            className="mt-5 font-display text-[clamp(3rem,8.2vw,6.6rem)] leading-[0.9] font-[760] tracking-[-0.022em]"
+            className="mt-5 font-display text-[clamp(2.75rem,6.4vw,6.25rem)] leading-[0.9] font-extrabold tracking-[-0.015em]"
           >
             <LetterReveal text={site.firstName} className="block" delay={280} />{" "}
-            <LetterReveal text={site.lastName} className="block pb-[0.06em]" gradient delay={560} />
+            <LetterReveal text={site.lastName} className="block pb-[0.06em]" accent delay={560} />
           </h1>
 
-          <p data-hero className="mt-7 text-[clamp(1.25rem,2.3vw,1.75rem)] leading-snug font-medium" style={{ "--d": "260ms" } as React.CSSProperties}>
+          <p data-hero className="mt-7 max-w-[30rem] text-[clamp(1.25rem,2.3vw,1.75rem)] leading-snug font-medium" style={{ "--d": "260ms" } as React.CSSProperties}>
             Machine learning enthusiast and <span className="whitespace-nowrap">full-stack developer</span>
           </p>
 
@@ -93,7 +94,7 @@ export function Hero() {
 
         <div data-hero className="lg:col-span-5" style={{ "--d": "300ms" } as React.CSSProperties}>
           <Tilt className="relative mx-auto w-full max-w-[24rem] sm:max-w-[25rem]">
-            <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-panel shadow-[0_40px_120px_-40px_rgb(139_92_246/0.6)]">
+            <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-panel shadow-[0_30px_80px_-40px_rgb(0_0_0/0.7)]">
               <Image
                 src="/images/abderrahmane-hero.webp"
                 alt="Abderrahmane Tayeb Boudjema standing with arms crossed in front of a palm-lined campus building"
@@ -116,12 +117,12 @@ export function Hero() {
               </div>
             </div>
 
-            {/* Only 1st and 2nd places float on the photo; the full list lives in Experience */}
+            {/* All 1st and 2nd places float on the photo; the full list lives in Experience */}
             {competitions.filter((c) => c.rank < 3).map((c, i) => (
               <a
                 key={c.id}
                 href={`#${c.id}`}
-                className={`bob-once absolute z-10 flex items-center gap-3 rounded-2xl border border-white/12 bg-[#0e0b18]/90 py-2 pr-4 pl-3 shadow-[0_18px_40px_-12px_rgb(0_0_0/0.8)] backdrop-blur-md transition-colors hover:border-white/30 ${badgeSpots[i]}`}
+                className={`bob-once absolute z-10 flex items-center gap-3 rounded-2xl border border-white/12 bg-panel/90 py-2 pr-4 pl-3 shadow-[0_18px_40px_-12px_rgb(0_0_0/0.8)] backdrop-blur-md transition-colors hover:border-white/30 ${badgeSpots[i]}`}
                 style={{ animationDelay: `${1.4 + i * 0.25}s` }}
               >
                 <span className={`led text-3xl ${ledClass[c.rank]}`} aria-hidden="true">
@@ -142,7 +143,7 @@ export function Hero() {
       </div>
 
       <p className="motion-only wrap mt-14 hidden font-mono text-xs text-muted [@media(pointer:fine)]:md:block" aria-hidden="true">
-        <span className="text-violet-soft">●</span> Live spectrogram in the background. Move your cursor to transmit a chirp.
+        <span className="text-accent-soft">●</span> Live spectrogram in the background. Move your cursor to transmit a chirp.
       </p>
     </section>
   )

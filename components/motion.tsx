@@ -54,7 +54,7 @@ export function MotionToggle({ className }: { className?: string }) {
         aria-hidden="true"
         className={cn(
           "relative inline-flex h-4 w-7 items-center rounded-full p-0.5 transition-colors",
-          on ? "bg-[linear-gradient(90deg,#8b5cf6,#e0457b)]" : "bg-white/15",
+          on ? "bg-accent" : "bg-white/15",
         )}
       >
         <span className={cn("size-3 rounded-full bg-white transition-transform duration-300", on && "translate-x-3")} />

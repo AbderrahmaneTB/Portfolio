@@ -57,8 +57,34 @@ export type Competition = {
   certificate?: Certificate
 }
 
-// Ordered by rank, then by date.
+// The newest result, EXAI, leads; the rest are ordered by rank, then by date.
 export const competitions: Competition[] = [
+  {
+    id: "exai-datathon",
+    rank: 2,
+    event: "EXAI Datathon",
+    short: "EXAI",
+    teaser: "AI Datathon at IAP",
+    host: "Institut Algérien du Pétrole (Sonatrach), Boumerdès. Run by ENSIA Tech Community. Team Blackwater.",
+    date: "Dec 2026",
+    dateTime: "2026-12-06",
+    month: 12,
+    summary:
+      "Second place overall with team Blackwater, across three challenges. For DroneRescue, the reinforcement learning one, our agent is an ensemble of eight networks, each trained from scratch on its own seed, then merged into one policy that averages their logits. It learns only from episodes it generates, and every checkpoint reproduces bit for bit on Intel CPUs.",
+    challenges: [
+      { name: "Review Heist: scrape our own training data, then classify review sentiment" },
+      { name: "Arabic punctuation restoration" },
+      { name: "DroneRescue: a reinforcement learning agent" },
+    ],
+    certificate: {
+      thumb: "/certificates/exai-2nd-place-thumb.webp",
+      full: "/certificates/exai-2nd-place.webp",
+      width: 577,
+      height: 402,
+      title: "EXAI Datathon, 2nd place",
+      alt: "Certificate of achievement for the AI Datathon, awarded to Tayeb Boudjema Abderrahmane of team Blackwater by the Institut Algérien du Pétrole (Sonatrach) for outstanding performance, creativity and innovative contribution. Signed by the director of the IAP, M. Khodja, in Boumerdès on 6 December 2026.",
+    },
+  },
   {
     id: "synapseon",
     rank: 1,
@@ -157,17 +183,90 @@ export const competitions: Competition[] = [
   },
 ]
 
-// The fields behind the results and projects on this page, shown in the band under the hero
-export const topics = [
-  "Radar signal classification",
-  "Traffic-signal control",
-  "Financial stress prediction",
-  "Breast cancer detection",
-  "River forecasting",
-  "AI-text detection",
-  "Language models",
-  "Wi-Fi indoor positioning",
-  "Full-stack products",
+export type Signal = {
+  /** Also picks the instrument screen drawn for it (components/signal-scopes.tsx) */
+  id: "radar" | "money" | "arabic" | "drone" | "llm" | "traffic"
+  /** Name on the dial, the card or the panel */
+  label: string
+  /** One word, for the dial on phones */
+  short: string
+  title: string
+  body: string
+  /** The one number that proves it, read off an LED */
+  figure: { value: string; label: string }
+  /** Podium place, when the work won one */
+  rank?: 1 | 2 | 3
+  /** Where it was done: the event, or the lab */
+  source: string
+  href: string
+}
+
+// About: six noisy problems from this year. Every figure comes from the entries further down this file.
+export const signals: Signal[] = [
+  {
+    id: "radar",
+    label: "Radar",
+    short: "Radar",
+    title: "Radar pulses buried at −30 dB",
+    body: "Seven modulation types, told apart from raw I/Q pulses recorded over the air, on a blind test set of 171,600 pulses.",
+    figure: { value: "13", label: "noise levels in the blind test" },
+    rank: 1,
+    source: "SynapseON Datathon, Track B",
+    href: "#synapseon",
+  },
+  {
+    id: "money",
+    label: "Mobile money",
+    short: "Money",
+    title: "Mobile-money users heading for a cash crunch",
+    body: "Will a customer hit liquidity stress within 30 days? An explainable probit model carries the signal and LightGBM learns only the corrections.",
+    figure: { value: "0.7357", label: "on the private leaderboard" },
+    rank: 2,
+    source: "Zindi Financial Stress Prediction",
+    href: "#zindi-financial-stress",
+  },
+  {
+    id: "arabic",
+    label: "Arabic text",
+    short: "Arabic",
+    title: "Arabic text stripped of its punctuation",
+    body: "Putting the periods, commas, question marks and colons back into Arabic passages.",
+    figure: { value: "4", label: "kinds of punctuation to put back" },
+    rank: 2,
+    source: "EXAI Datathon",
+    href: "#exai-datathon",
+  },
+  {
+    id: "drone",
+    label: "Drone rescue",
+    short: "Drone",
+    title: "A drone-rescue agent that learns from its own flights",
+    body: "Eight networks, each trained from scratch on its own seed, merged into one policy that averages their logits. Every checkpoint reproduces bit for bit.",
+    figure: { value: "8", label: "networks, one policy" },
+    rank: 2,
+    source: "EXAI Datathon",
+    href: "#exai-datathon",
+  },
+  {
+    id: "llm",
+    label: "Language models",
+    short: "LLMs",
+    title: "Language models trained from zero",
+    body: "A GPT with its own tokenizer and training loop, and Qwen2.5-3B fine-tuned with QLoRA on two free GPUs.",
+    figure: { value: "98M", label: "parameters in our own GPT" },
+    source: "llm-lab-dz, built with Wael",
+    href: "#llm-title",
+  },
+  {
+    id: "traffic",
+    label: "Traffic signals",
+    short: "Traffic",
+    title: "Traffic signals that count the cars",
+    body: "ChowkPilot decides which approach gets green from what a roadside camera can count, on junctions it never saw in training.",
+    figure: { value: "−59%", label: "delay against fixed-time plans" },
+    source: "ChowkPilot, NeuralStorm 2026",
+    href: "#chowkpilot",
+  },
 ]
 
 export type Role = { title: string; org: string; description: string }

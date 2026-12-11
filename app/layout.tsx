@@ -1,14 +1,19 @@
 import { Analytics } from "@vercel/analytics/next"
 import type { Metadata, Viewport } from "next"
-import { Bricolage_Grotesque, Doto, Geist, JetBrains_Mono } from "next/font/google"
+import { Barlow, Barlow_Semi_Condensed, Doto, JetBrains_Mono } from "next/font/google"
 import { Cursor } from "@/components/cursor"
 import "./globals.css"
 
-const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" })
-const bricolage = Bricolage_Grotesque({
+const barlow = Barlow({
   subsets: ["latin"],
-  axes: ["opsz", "wdth"],
-  variable: "--font-bricolage",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-barlow",
+  display: "swap",
+})
+const barlowSemiCondensed = Barlow_Semi_Condensed({
+  subsets: ["latin"],
+  weight: ["600", "700", "800"],
+  variable: "--font-barlow-sc",
   display: "swap",
 })
 const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", display: "swap" })
@@ -42,7 +47,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   colorScheme: "dark",
-  themeColor: "#07060c",
+  themeColor: "#0e1116",
 }
 
 // Runs before paint. Motion: a saved choice wins, otherwise follow the system setting.
@@ -54,7 +59,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geist.variable} ${bricolage.variable} ${jetbrains.variable} ${doto.variable}`}
+      className={`${barlow.variable} ${barlowSemiCondensed.variable} ${jetbrains.variable} ${doto.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: introScript }} />

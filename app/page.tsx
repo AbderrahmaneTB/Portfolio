@@ -1,8 +1,8 @@
+import { About } from "@/components/about"
 import { Contact } from "@/components/contact"
 import { Experience } from "@/components/experience"
 import { Hero } from "@/components/hero"
 import { IntroProvider } from "@/components/intro"
-import { Marquee } from "@/components/marquee"
 import { Projects } from "@/components/projects"
 import { SiteNav } from "@/components/site-nav"
 import { Skills } from "@/components/skills"
@@ -16,7 +16,7 @@ export default function Home() {
       <SiteNav />
       <main id="main">
         <Hero />
-        <Marquee />
+        <About />
         <Experience />
         <Projects />
         <Skills />

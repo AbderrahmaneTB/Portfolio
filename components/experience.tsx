@@ -32,9 +32,10 @@ export function Experience() {
       <div className="mt-24 grid grid-cols-1 gap-x-12 gap-y-5 lg:grid-cols-12 md:mt-28">
         <h3 className="subhead lg:col-span-3">Podium finishes</h3>
         <p className="max-w-2xl text-lg text-muted lg:col-span-9">
-          Four podiums in 2026, from <span className="font-semibold text-bronze">3rd in May</span> to{" "}
-          <span className="font-semibold text-gold">1st in October</span>, on radar signals, financial stress, breast
-          cancer detection, river forecasting and AI-text detection.
+          Five podiums in 2026, from <span className="font-semibold text-bronze">3rd in May</span> to{" "}
+          <span className="font-semibold text-gold">1st in October</span> and{" "}
+          <span className="font-semibold text-silver">2nd at EXAI in December</span>, on radar signals, drone rescue,
+          Arabic text, financial stress, breast cancer detection, river forecasting and AI-text detection.
         </p>
       </div>
 
@@ -91,7 +92,7 @@ function ResultEntry({ c }: { c: Competition }) {
           <ul className="mt-4 space-y-1 text-sm" aria-label="Challenges">
             {c.challenges.map((ch) => (
               <li key={ch.name} className="flex items-start gap-3">
-                <span aria-hidden="true" className="mt-2.75 size-1.5 shrink-0 rounded-full bg-magenta" />
+                <span aria-hidden="true" className="mt-2.75 size-1.5 shrink-0 rounded-full bg-accent-soft" />
                 {ch.href ? (
                   <a href={ch.href} target="_blank" rel="noopener noreferrer" className="text-link py-1">
                     {ch.name}

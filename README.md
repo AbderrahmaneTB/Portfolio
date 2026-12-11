@@ -16,7 +16,7 @@ If styles look out of date while developing (this folder lives in OneDrive, whic
 All text, links and images are in [`lib/data.ts`](lib/data.ts):
 
 - `competitions`: the hero badges, the podium chart and the results in Experience
-- `roles`, `chowkpilot`, `llmLab` (the language-model card), `webProjects`, `stressProject`, `skills`, `topics` (the band under the hero), `profiles`
+- `roles`, `chowkpilot`, `llmLab` (the language-model card), `webProjects`, `stressProject`, `skills`, `signals` (the six stations on the About dial), `profiles`
 
 ### Add a certificate
 

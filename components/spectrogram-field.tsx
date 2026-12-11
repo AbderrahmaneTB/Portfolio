@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useRef } from "react"
-import { buildMagmaLUT } from "@/components/colormap"
+import { buildSignalLUT, buildWhiteLUT } from "@/components/colormap"
 import { useMotionOn } from "@/components/motion"
 
 type Emitter = {
@@ -25,6 +25,7 @@ export function SpectrogramField({
   noise = 1,
   maxEmitters = 4,
   locked = false,
+  tone = "signal",
 }: {
   className?: string
   /** Scales the noise floor: below 1 reads as a cleaner signal */
@@ -33,6 +34,8 @@ export function SpectrogramField({
   maxEmitters?: number
   /** A clean, repeating train of identical chirps (a radar pulse train) instead of random traffic */
   locked?: boolean
+  /** "signal" is the blue-phosphor ramp; "white" draws white streaks for use on a coloured field */
+  tone?: "signal" | "white"
 }) {
   const ref = useRef<HTMLCanvasElement>(null)
   const on = useMotionOn()
@@ -53,7 +56,7 @@ export function SpectrogramField({
     const img = ctx.createImageData(W, H)
     const field = new Float32Array(W * H)
     const col = new Float32Array(H)
-    const lut = buildMagmaLUT()
+    const lut = tone === "white" ? buildWhiteLUT() : buildSignalLUT()
     const emitters: Emitter[] = []
     const pointer = { active: false, f: 0.5, prev: 0.5 }
 
@@ -195,7 +198,7 @@ export function SpectrogramField({
       host.removeEventListener("pointermove", onMove)
       host.removeEventListener("pointerleave", onLeave)
     }
-  }, [on, noise, maxEmitters, locked])
+  }, [on, noise, maxEmitters, locked, tone])
 
   return <canvas ref={ref} aria-hidden="true" className={className} />
 }

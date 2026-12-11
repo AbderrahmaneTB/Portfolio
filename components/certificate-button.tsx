@@ -7,7 +7,7 @@ import type { Certificate } from "@/lib/data"
 
 /**
  * Certificate thumbnail that opens the full certificate in a modal viewer. The thumbnail is tinted
- * into the page's magma palette so bright scans don't out-shine the work; it turns full colour on
+ * into the page's accent tone so bright scans don't out-shine the work; it turns full colour on
  * hover and in the viewer. `compact` is a small inline button for entries whose space goes to a demo.
  */
 export function CertificateButton({ certificate, compact = false }: { certificate: Certificate; compact?: boolean }) {
@@ -69,7 +69,7 @@ export function CertificateButton({ certificate, compact = false }: { certificat
             width={certificate.width}
             height={certificate.height}
             sizes="(min-width: 1100px) 68rem, 100vw"
-            className="h-auto rounded-2xl shadow-[0_40px_120px_-30px_rgb(139_92_246/0.6)]"
+            className="h-auto rounded-2xl shadow-[0_40px_120px_-30px_rgb(0_0_0/0.8)]"
           />
           <figcaption className="mt-5 flex items-center justify-between gap-4">
             <span className="text-sm text-muted">{certificate.title}</span>

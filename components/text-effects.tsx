@@ -6,21 +6,20 @@ import { useMotionOn } from "@/components/motion"
 
 /**
  * A line of display text whose letters rise out of a blur, one after another, when the intro ends.
- * Splitting text into spans drops the font's pair kerning and breaks a clipped gradient, so both
- * are measured and restored: each letter gets its kerning back as a margin, and its own slice
- * of one gradient that spans the whole line.
+ * Splitting text into spans drops the font's pair kerning, so it is measured and restored:
+ * each letter gets its kerning back as a margin.
  * The letters are hidden from assistive tech; give the parent heading an aria-label.
  */
 export function LetterReveal({
   text,
   className = "",
-  gradient = false,
+  accent = false,
   delay = 0,
 }: {
   text: string
   className?: string
-  /** Paint the line with the heat gradient */
-  gradient?: boolean
+  /** Colour the line with the accent */
+  accent?: boolean
   /** Milliseconds after the intro before the first letter moves */
   delay?: number
 }) {
@@ -31,7 +30,6 @@ export function LetterReveal({
   useEffect(() => {
     const line = ref.current
     if (!line) return
-    const letters = [...line.querySelectorAll<HTMLElement>("[data-ch]")]
 
     // Measured on a hidden, untransformed copy, so it is exact even while letters are mid-animation
     const kern = () => {
@@ -64,28 +62,18 @@ export function LetterReveal({
       }
     }
 
-    const paint = () => {
-      if (!gradient) return
-      line.style.setProperty("--line-w", `${line.clientWidth}px`)
-      for (const c of letters) c.style.setProperty("--x", `${c.offsetLeft}px`)
-    }
-
     const fit = () => {
       kern()
-      paint()
       setMeasured(true)
     }
     fit()
     // Re-fit once the display font replaces its fallback
     document.fonts?.ready.then(fit)
     document.fonts?.addEventListener("loadingdone", fit)
-    const ro = new ResizeObserver(paint)
-    ro.observe(line)
     return () => {
-      ro.disconnect()
       document.fonts?.removeEventListener("loadingdone", fit)
     }
-  }, [gradient, text])
+  }, [text])
 
   let index = 0
   return (
@@ -93,7 +81,7 @@ export function LetterReveal({
       ref={ref}
       aria-hidden="true"
       className={`name-line relative ${className}`}
-      data-gradient={gradient ? "" : undefined}
+      data-accent={accent ? "" : undefined}
       data-measured={measured ? "" : undefined}
       data-play={done && played ? "" : undefined}
       style={{ "--line-delay": `${delay}ms` } as React.CSSProperties}
@@ -159,7 +147,7 @@ export function TypedGreeting() {
       <span className="sr-only">Hello</span>
       <span aria-hidden="true" className="text-ink">
         {GREETINGS[i].slice(0, n)}
-        <span className="ml-0.5 inline-block h-[1em] w-[0.5ch] translate-y-[0.15em] animate-pulse bg-violet-soft" />
+        <span className="ml-0.5 inline-block h-[1em] w-[0.5ch] translate-y-[0.15em] animate-pulse bg-accent-soft" />
       </span>
     </span>
   )

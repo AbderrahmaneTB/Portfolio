@@ -11,6 +11,8 @@ const MONTHS = [
   { m: 8, label: "Aug" },
   { m: 9, label: "Sep" },
   { m: 10, label: "Oct" },
+  { m: 11, label: "Nov" },
+  { m: 12, label: "Dec" },
 ]
 const suffix = { 1: "st", 2: "nd", 3: "rd" } as const
 const placeWord = { 1: "First", 2: "Second", 3: "Third" } as const
@@ -65,7 +67,17 @@ export function PodiumChart() {
   // its label and the month axis
   const H = small ? 270 : 380
   const M = { l: small ? 64 : 108, r: small ? 30 : 60, t: small ? 40 : 56, b: small ? 66 : 100 }
-  const x = (m: number) => M.l + ((m - 5) / 5) * (W - M.l - M.r)
+  // Wide charts space the months in proportion; small ones would overlap their modules, so they space only
+  // the months that have a result evenly.
+  const columns = small
+    ? MONTHS.filter(({ m }) => competitions.some((c) => c.month === m))
+    : MONTHS
+  const first = MONTHS[0].m
+  const span = MONTHS[MONTHS.length - 1].m - first
+  const x = (m: number) =>
+    small
+      ? M.l + (columns.findIndex((c) => c.m === m) / Math.max(1, columns.length - 1)) * (W - M.l - M.r)
+      : M.l + ((m - first) / span) * (W - M.l - M.r)
   const y = (rank: number) => M.t + ((rank - 1) / 2) * (H - M.t - M.b)
 
   // Best finish per month draws the line; every result is a module.
@@ -110,18 +122,6 @@ export function PodiumChart() {
 
       <div ref={boxRef} className="relative mt-6" style={{ height: H }}>
         <svg aria-hidden="true" viewBox={`0 0 ${W} ${H}`} width={W} height={H} className="absolute inset-0 overflow-visible">
-          <defs>
-            <linearGradient id="podium-line" x1="0" x2="1">
-              <stop offset="0" stopColor="#e3935c" />
-              <stop offset="0.55" stopColor="#e0457b" />
-              <stop offset="1" stopColor="#ffc94d" />
-            </linearGradient>
-            <linearGradient id="podium-area" x1="0" x2="0" y1="0" y2="1">
-              <stop offset="0" stopColor="#e0457b" stopOpacity="0.22" />
-              <stop offset="1" stopColor="#e0457b" stopOpacity="0" />
-            </linearGradient>
-          </defs>
-
           {[1, 2, 3].map((r) => (
             <g key={r}>
               <line x1={M.l} x2={W - M.r} y1={y(r)} y2={y(r)} stroke="rgb(255 255 255 / 0.1)" strokeDasharray="2 6" />
@@ -131,7 +131,7 @@ export function PodiumChart() {
               </text>
             </g>
           ))}
-          {MONTHS.map(({ m, label }) => (
+          {columns.map(({ m, label }) => (
             <text key={m} x={x(m)} y={H - 14} textAnchor="middle" className="fill-muted font-mono text-[12px]">
               {label}
             </text>
@@ -139,12 +139,12 @@ export function PodiumChart() {
 
           {/* A dim trace is always there, like an instrument before it powers on; the lit line draws over it */}
           <path d={linePath} fill="none" stroke="rgb(255 255 255 / 0.13)" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
-          <path d={areaPath} fill="url(#podium-area)" className="climb-area" />
+          <path d={areaPath} fill="var(--color-accent)" fillOpacity={0.2} className="climb-area" />
           <path
             d={linePath}
             pathLength={1}
             fill="none"
-            stroke="url(#podium-line)"
+            stroke="var(--color-accent-strong)"
             strokeWidth={2.5}
             strokeLinecap="round"
             strokeLinejoin="round"

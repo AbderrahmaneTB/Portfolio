@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useId, useRef, useState } from "react"
-import { buildMagmaLUT } from "@/components/colormap"
+import { buildSignalLUT } from "@/components/colormap"
 import { useMotionOn } from "@/components/motion"
 
 const W = 168
@@ -32,7 +32,7 @@ export function SnrDemo() {
     canvas.width = W
     canvas.height = H
     const img = ctx.createImageData(W, H)
-    const lut = buildMagmaLUT(0, 0.02)
+    const lut = buildSignalLUT(0, 0.02)
 
     // Chirp ridge: a gently curved sweep from low to high frequency
     const ridge = new Float32Array(W)

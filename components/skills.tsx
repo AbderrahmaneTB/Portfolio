@@ -29,7 +29,7 @@ function RadarScope() {
       className="relative mx-auto aspect-square w-full max-w-[34rem]"
       style={{ "--sweep": `${SWEEP}s` } as React.CSSProperties}
     >
-      <div className="absolute inset-0 rounded-full border border-white/10 bg-[radial-gradient(circle,rgb(139_92_246/0.1),transparent_70%)]" />
+      <div className="absolute inset-0 rounded-full border border-white/10 bg-accent/5" />
       {RADII.map((r) => (
         <div key={r} className="absolute rounded-full border border-white/[0.07]" style={{ inset: `${50 - r * 50}%` }} />
       ))}
@@ -39,12 +39,12 @@ function RadarScope() {
       <div className="absolute inset-0 overflow-hidden rounded-full">
         <div className="scope-sweep" />
       </div>
-      <div className="absolute top-1/2 left-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-violet-soft shadow-[0_0_16px_4px_rgb(139_92_246/0.8)]" />
+      <div className="absolute top-1/2 left-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent-soft" />
       {blips.map((b) => (
         <span
           key={b.key}
           title={b.name}
-          className="blip absolute grid size-8 place-items-center rounded-full border border-white/10 bg-[#120f1f]/90 sm:size-11"
+          className="blip absolute grid size-8 place-items-center rounded-full border border-white/10 bg-panel/90 sm:size-11"
           style={
             {
               left: `${b.x}%`,

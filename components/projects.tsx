@@ -27,7 +27,7 @@ export function Projects() {
 
       {/* ChowkPilot: the story beside the recording, then the results and the stack with its links across
           the whole card. Phones to small laptops stack it, video first. */}
-      <article className="mt-14 grid grid-cols-1 gap-x-12 gap-y-9 rounded-[2rem] border border-line bg-panel/70 p-5 sm:p-7 md:p-10 xl:grid-cols-12">
+      <article id="chowkpilot" className="mt-14 scroll-mt-24 grid grid-cols-1 gap-x-12 gap-y-9 rounded-[2rem] border border-line bg-panel/70 p-5 sm:p-7 md:p-10 xl:grid-cols-12">
         <div className="xl:col-span-5 xl:col-start-1 xl:row-start-1">
           <h3 className="subhead">{chowkpilot.name}</h3>
           <p className="mt-2 text-sm text-ink/70">
@@ -38,10 +38,10 @@ export function Projects() {
 
         {/* The recording reads like the instrument it came from: both controllers labelled over their half */}
         <figure className="order-first xl:order-none xl:col-span-7 xl:col-start-6 xl:row-start-1">
-          <div className="overflow-hidden rounded-2xl border border-white/12 bg-[#05040a] shadow-[0_40px_100px_-40px_rgb(224_69_123/0.45)]">
+          <div className="overflow-hidden rounded-2xl border border-white/12 bg-bg shadow-[0_30px_80px_-40px_rgb(0_0_0/0.7)]">
             <div className="grid grid-cols-2 border-b border-white/10 font-mono text-xs">
               <span className="flex items-center gap-2 px-4 py-2.5 text-muted">
-                <span aria-hidden="true" className="size-2 rounded-full bg-[#ff5f57]" />
+                <span aria-hidden="true" className="size-2 rounded-full bg-[#ff4d3d]" />
                 Fixed-time plan
               </span>
               <span className="flex items-center gap-2 border-l border-white/10 px-4 py-2.5 text-ink">
@@ -70,7 +70,7 @@ export function Projects() {
                   to={m.value}
                   prefix="−"
                   suffix="%"
-                  className={`shrink-0 font-display text-4xl font-extrabold tracking-tight tabular-nums md:text-5xl xl:text-6xl ${i === 0 ? "heat-text" : "text-ink"}`}
+                  className={`shrink-0 font-display text-4xl font-extrabold tracking-tight tabular-nums md:text-5xl xl:text-6xl ${i === 0 ? "text-accent-strong" : "text-ink"}`}
                 />
                 <span aria-hidden="true" className="block max-w-[15rem] text-sm leading-snug text-muted min-[440px]:mt-2">
                   {m.label}
@@ -128,16 +128,16 @@ export function Projects() {
       </article>
 
       {/* Web products */}
-      <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
+      <div id="web-apps" className="mt-6 scroll-mt-24 grid grid-cols-1 gap-6 md:grid-cols-2">
         {webProjects.map((p) => (
           <article key={p.name} className="h-full rounded-[2rem] border border-line bg-panel/70 p-5 sm:p-7 md:p-8">
             <div className="grid grid-cols-1 items-center gap-6 min-[440px]:grid-cols-[7.5rem_minmax(0,1fr)] sm:grid-cols-[9.5rem_minmax(0,1fr)]">
-              <div className="mx-auto w-36 overflow-hidden rounded-[1.4rem] border-[5px] border-[#1d1a2b] bg-black shadow-[0_30px_60px_-25px_rgb(139_92_246/0.6)] min-[440px]:w-auto">
+              <div className="mx-auto w-36 overflow-hidden rounded-[1.4rem] border-[5px] border-[#262c38] bg-black shadow-[0_30px_60px_-25px_rgb(0_0_0/0.7)] min-[440px]:w-auto">
                 <Image src={p.image.src} alt={p.image.alt} width={p.image.width} height={p.image.height} sizes="9.5rem" className="h-auto w-full" />
               </div>
               <div>
                 <p className="inline-flex items-center gap-2 text-sm text-muted">
-                  <span aria-hidden="true" className={p.status === "Live" ? "live-dot" : "inline-block size-2 rounded-full bg-amber"} />
+                  <span aria-hidden="true" className={p.status === "Live" ? "live-dot" : "inline-block size-2 rounded-full bg-warn"} />
                   {p.status}
                 </p>
                 <h3 className="subhead mt-2">{p.name}</h3>

@@ -10,6 +10,7 @@ import { cn } from "@/lib/utils"
 
 const LINKS = [
   { id: "home", label: "Home" },
+  { id: "about", label: "About" },
   { id: "experience", label: "Experience" },
   { id: "projects", label: "Projects" },
   { id: "skills", label: "Skills" },
@@ -49,7 +50,7 @@ export function SiteNav() {
     <>
       <motion.div
         aria-hidden="true"
-        className="fixed inset-x-0 top-0 z-[60] h-[2px] origin-left bg-[linear-gradient(90deg,#8b5cf6,#e0457b,#ffb547)]"
+        className="fixed inset-x-0 top-0 z-[60] h-[2px] origin-left bg-accent-strong"
         style={{ scaleX: progress }}
       />
       <header data-scrolled={scrolled ? "" : undefined} className="site-header pointer-events-none fixed inset-x-0 top-0 z-50">

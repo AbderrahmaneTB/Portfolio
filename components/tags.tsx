@@ -14,7 +14,7 @@ export function Stack({ items }: { items: string[] }) {
   )
 }
 
-/** Outbound links as one row of secondary buttons; the magma button stays reserved for getting in touch. */
+/** Outbound links as one row of secondary buttons; the accent button stays reserved for getting in touch. */
 export function LinkPills({ links }: { links: Link[] }) {
   return (
     <ul className="flex flex-wrap gap-2">

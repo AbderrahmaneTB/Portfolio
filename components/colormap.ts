@@ -1,17 +1,21 @@
-// Magma-style ramp (the colour map spectrograms use), as an RGBA lookup table.
+// Blue-phosphor ramp (the colour map spectrograms use), as an RGBA lookup table.
 // Alpha rises with intensity so quiet noise lets the page show through.
 const STOPS: [number, [number, number, number]][] = [
-  [0.0, [7, 6, 12]],
-  [0.16, [38, 16, 88]],
-  [0.34, [92, 30, 142]],
-  [0.5, [158, 46, 134]],
-  [0.64, [224, 69, 123]],
-  [0.78, [252, 126, 92]],
-  [0.9, [255, 186, 104]],
-  [1.0, [255, 243, 206]],
+  [0.0, [14, 17, 22]],
+  [0.15, [26, 44, 110]],
+  [0.32, [42, 82, 205]],
+  [0.5, [72, 120, 246]],
+  [0.68, [132, 166, 255]],
+  [0.85, [202, 215, 255]],
+  [1.0, [250, 251, 255]],
 ]
 
-export function buildMagmaLUT(alphaFrom = 0.03, alphaTo = 0.42): Uint8ClampedArray {
+function alphaAt(t: number, alphaFrom: number, alphaTo: number): number {
+  const a = Math.min(1, Math.max(0, (t - alphaFrom) / (alphaTo - alphaFrom)))
+  return a * a * (3 - 2 * a) * 255
+}
+
+export function buildSignalLUT(alphaFrom = 0.03, alphaTo = 0.42): Uint8ClampedArray {
   const lut = new Uint8ClampedArray(256 * 4)
   for (let i = 0; i < 256; i++) {
     const t = i / 255
@@ -25,6 +29,20 @@ export function buildMagmaLUT(alphaFrom = 0.03, alphaTo = 0.42): Uint8ClampedArr
     lut[i * 4 + 1] = c0[1] + (c1[1] - c0[1]) * u
     lut[i * 4 + 2] = c0[2] + (c1[2] - c0[2]) * u
     lut[i * 4 + 3] = a * a * (3 - 2 * a) * 255
+  }
+  return lut
+}
+
+/** Same alpha curve, colour ramping from white at 70% to pure white: for drawing on a coloured field. */
+export function buildWhiteLUT(alphaFrom = 0.03, alphaTo = 0.42): Uint8ClampedArray {
+  const lut = new Uint8ClampedArray(256 * 4)
+  for (let i = 0; i < 256; i++) {
+    const t = i / 255
+    const c = 178.5 + 76.5 * t
+    lut[i * 4] = c
+    lut[i * 4 + 1] = c
+    lut[i * 4 + 2] = c
+    lut[i * 4 + 3] = alphaAt(t, alphaFrom, alphaTo)
   }
   return lut
 }
